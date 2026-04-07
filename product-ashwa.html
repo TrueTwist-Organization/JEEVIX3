@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashwagandha | JEEVIX MAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="man-theme">
+    <div id="canvas-container"></div>
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="assets/videos/nature-bg.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class='bg-story-text'>ASHWAGANDHA</div>
+
+    <header class="sticky-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">JEEVIX<span>.</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category-man.html">JEEVIX MAN</a></li>
+                        <li><a href="category-slim.html">JEEVIX SLIM</a></li>
+                        <li><a href="category-glow.html">JEEVIX GLOW</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="product-detail">
+            <div class="container">
+                <div class="product-detail-grid">
+                    <div class="product-gallery">
+
+                        <img src="images/man/ashwa.jpeg" alt="Ashwagandha" class="product-gallery-img">
+                    </div>
+                    <div class="product-content">
+                        <nav class="breadcrumb">
+                            <a href="index.html">Home</a> / <a href="category-man.html">JEEVIX MAN</a> / Ashwagandha
+                        </nav>
+                        <h1 class="text-glow green">Ashwagandha</h1>
+                        <p class="tagline">Stress Relief & Recovery.</p>
+
+                        <div class="rating-large">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            <span>4.7 (850 Reviews)</span>
+                        </div>
+
+                        <div class="price-section">
+                            <span class="current-price">₹2,899.00</span>
+                            <span class="subscription-price">Or ₹2,299.00 with Monthly Subscription</span>
+                        </div>
+
+                        <p class="product-description">
+                            Manage stress and improve your physical recovery with JEEVIX MAN Ashwagandha. Our
+                            high-concentration KSM-66 formula helps reduce cortisol, enhance muscle growth, and improve
+                            sleep quality.
+                        </p>
+
+                        <div class="purchase-options">
+                            <div class="qty-selector">
+                                <button onclick="changeQty(-1)">-</button>
+                                <input type="number" value="1" id="qty" min="1">
+                                <button onclick="changeQty(1)">+</button>
+                            </div>
+                            <div class="product-btns-detail">
+                                <button onclick="addToCart()" class="btn btn-outline">Add to Cart</button>
+                                <button onclick="buyNow()" class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-story-section">
+                    <div class="story-grid">
+                        <div class="story-content">
+                            <h2 class="text-glow green">The Calm Amidst the Storm</h2>
+                            <p>In a world that never sleeps, the pressure to perform can often feel overwhelming. Stress
+                                isn't just a feeling; it's a silent weight that slows your body, clouds your mind, and
+                                steals your sleep. You tell yourself to "just keep going," but deep down, you know
+                                something has to change.</p>
+                            <p>Enter JEEVIX MAN Ashwagandha. Sourced from the finest organic roots, our Ashwagandha is
+                                more than a supplement—it's an ancient promise of resilience. Known as the "Scent of a
+                                Horse," it has been used for millennia to provide the strength and stamina of a stallion
+                                while keeping the mind centered and calm.</p>
+                            <p>Imagine waking up feeling truly rested, with a mind that's ready for whatever the day
+                                brings. By helping your body adapt to stress and lowering cortisol, JEEVIX MAN
+                                Ashwagandha allows you to reclaim your peace without losing your edge. Experience the
+                                power of tranquility and the strength of a balanced soul.</p>
+                        </div>
+                        <div class="story-image">
+                            <img src="images/man/ashwa.jpeg" alt="Ashwagandha Story">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-info-tabs glassmorphism">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" onclick="openTab(event, 'benefits')">Benefits</button>
+                        <button class="tab-btn" onclick="openTab(event, 'ingredients')">Ingredients</button>
+                        <button class="tab-btn" onclick="openTab(event, 'usage')">How to Use</button>
+                    </div>
+                    <div id="benefits" class="tab-content active">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Reduces Stress & Cortisol Levels</li>
+                            <li><i class="fas fa-check"></i> Enhances Muscle Strength & Recovery</li>
+                            <li><i class="fas fa-check"></i> Improves Sleep Quality</li>
+                            <li><i class="fas fa-check"></i> Boosts Immune Function</li>
+                        </ul>
+                    </div>
+                    <div id="ingredients" class="tab-content">
+                        <p>KSM-66 Ashwagandha Root Extract, Black Pepper Extract (for absorption).</p>
+                    </div>
+                    <div id="usage" class="tab-content">
+                        <p>Take 1 capsule twice a day after meals. For best results, use consistently for 8-12 weeks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-8">
+        <div class="container text-center">
+            <p>&copy; 2026 JEEVIX. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay"></div>
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Journey Cart</h2>
+            <button class="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Items will be injected by main.js -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-amount">₹0</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary checkout-btn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            updateTheme('man');
+
+        });
+
+        function initProduct3D() {
+            const container = document.getElementById('product-3d-model');
+            if (!container) return;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 2.5;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            const group = new THREE.Group();
+            const bodyGeom = new THREE.CylinderGeometry(0.7, 0.7, 2, 64);
+            const bodyMat = new THREE.MeshPhongMaterial({ color: 0x0a0a0a, shininess: 100 });
+            const body = new THREE.Mesh(bodyGeom, bodyMat);
+            group.add(body);
+
+            const labelGeom = new THREE.CylinderGeometry(0.71, 0.71, 1.2, 64);
+            const labelMat = new THREE.MeshPhongMaterial({ color: 0x111111, emissive: 0x39ff14, emissiveIntensity: 0.1 });
+            const label = new THREE.Mesh(labelGeom, labelMat);
+            group.add(label);
+
+            const capGeom = new THREE.CylinderGeometry(0.72, 0.72, 0.25, 64);
+            const capMat = new THREE.MeshPhongMaterial({ color: 0x222222 });
+            const cap = new THREE.Mesh(capGeom, capMat);
+            cap.position.y = 1.1;
+            group.add(cap);
+
+            scene.add(group);
+
+            const light = new THREE.PointLight(0x39ff14, 2);
+            light.position.set(2, 3, 4);
+            scene.add(light);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+            function animate() {
+                requestAnimationFrame(animate);
+                group.rotation.y += 0.01;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+        }
+
+        function changeQty(val) {
+            const qtyInput = document.getElementById('qty');
+            let current = parseInt(qtyInput.value);
+            if (current + val >= 1) {
+                qtyInput.value = current + val;
+            }
+        }
+    </script>
+</body>
+
+</html>

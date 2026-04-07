@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | JEEVIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 0 60px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+            color: var(--text-gray);
+            transition: var(--transition-smooth);
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-smooth);
+        }
+
+        .progress-step.active { color: var(--accent-blue); }
+        .progress-step.active .step-icon {
+            border-color: var(--accent-blue);
+            background: rgba(0, 242, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .progress-step.completed .step-icon {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: black;
+        }
+
+        .progress-line {
+            flex: 1;
+            height: 2px;
+            background: var(--glass-border);
+            margin: 0 15px 25px;
+            position: relative;
+            top: -12px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            margin-bottom: 100px;
+        }
+
+        .checkout-step {
+            display: none;
+        }
+
+        .checkout-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .checkout-box {
+            padding: 2.5rem;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            margin-bottom: 2rem;
+        }
+
+        .box-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .prev-step {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .prev-step:hover { color: white; }
+
+        /* Form Styles */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+
+        /* Payment Styles */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .payment-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-card:hover { background: rgba(255, 255, 255, 0.05); }
+        .payment-card.active {
+            border-color: var(--accent-blue);
+            background: rgba(0, 242, 255, 0.05);
+        }
+
+        .payment-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .payment-info i { font-size: 1.5rem; color: var(--accent-blue); }
+        .payment-info strong { display: block; margin-bottom: 4px; }
+        .payment-info p { font-size: 0.8rem; color: var(--text-gray); }
+
+        .badge {
+            background: var(--accent-blue);
+            color: black;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .payment-details-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 242, 255, 0.05);
+            border-radius: 15px;
+            border: 1px dashed var(--accent-blue);
+        }
+
+        .payment-methods-sub {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 1rem;
+        }
+
+        .pay-sub-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .pay-sub-btn.active {
+            background: var(--accent-blue);
+            color: black;
+            border-color: var(--accent-blue);
+        }
+
+        .sub-payment-grp {
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .payment-note { font-size: 0.85rem; color: var(--text-gray); margin-bottom: 1rem; }
+        .secured-by { display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; opacity: 0.6; }
+
+        /* Summary Sidebar */
+        .summary-box { position: sticky; top: 120px; }
+        .summary-items { margin-bottom: 2rem; }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .bill-summary {
+            border-top: 1px solid var(--glass-border);
+            padding-top: 1.5rem;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+        }
+
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .free { color: var(--accent-green); font-weight: 600; }
+
+        .guarantee-box {
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        /* Success Message */
+        .order-complete-msg {
+            display: none;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-green);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            margin: 0 auto 2rem;
+            box-shadow: 0 0 40px rgba(57, 255, 20, 0.3);
+        }
+
+        .order-id {
+            margin: 1.5rem 0;
+            color: var(--text-gray);
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .checkout-progress { padding-top: 100px; }
+        }
+    </style>
+</head>
+
+<body class="home-theme">
+    <div class='bg-story-text'>CHECKOUT</div>
+    <div id="canvas-container"></div>
+
+    <header class="sticky-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">JEEVIX<span>.</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Progress Bar -->
+        <div class="checkout-progress">
+            <div class="progress-step active" id="step1-indicator">
+                <div class="step-icon"><i class="fas fa-shopping-cart"></i></div>
+                <span>Cart</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" id="step2-indicator">
+                <div class="step-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <span>Address</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-step" id="step3-indicator">
+                <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                <span>Payment</span>
+            </div>
+        </div>
+
+        <div class="checkout-grid">
+            <!-- Left Side: Dynamic Steps -->
+            <div class="checkout-main-content">
+                <!-- Step 1: Cart Review -->
+                <div id="step-cart" class="checkout-step active">
+                    <div class="checkout-box">
+                        <h2>Review Your Cart</h2>
+                        <div id="cart-items-list" class="cart-items-list">
+                            <!-- Items Injected Here -->
+                        </div>
+                        <button class="btn btn-primary next-step" data-next="2" style="width: 100%; margin-top: 2rem;">
+                            Procced to Address <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Address Information -->
+                <div id="step-address" class="checkout-step">
+                    <div class="checkout-box">
+                        <div class="box-header">
+                            <button class="prev-step" data-prev="1"><i class="fas fa-chevron-left"></i> Back</button>
+                            <h2>Shipping Address</h2>
+                        </div>
+                        <form id="address-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="cust-name" placeholder="e.g. Rahul Sharma" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>WhatsApp Number</label>
+                                    <input type="tel" id="cust-phone" placeholder="e.g. +91 98765 43210" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Address</label>
+                                <textarea id="cust-address" rows="3" placeholder="Flat/House No, Street, Apartment" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="cust-city" placeholder="e.g. Mumbai" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Pincode</label>
+                                    <input type="text" id="cust-pincode" placeholder="e.g. 400001" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                                Continue to Payment <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment Selection -->
+                <div id="step-payment" class="checkout-step">
+                    <div class="checkout-box">
+                        <div class="box-header">
+                            <button class="prev-step" data-prev="2"><i class="fas fa-chevron-left"></i> Back</button>
+                            <h2>Select Payment Method</h2>
+                        </div>
+                        
+                        <div class="payment-options">
+                            <label class="payment-card active">
+                                <input type="radio" name="payment-method" value="online" checked>
+                                <div class="payment-info">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <div>
+                                        <strong>Online Payment</strong>
+                                        <p>UPI, Cards, Netbanking (Secure)</p>
+                                    </div>
+                                </div>
+                                <span class="badge">Recommended</span>
+                            </label>
+
+                            <label class="payment-card">
+                                <input type="radio" name="payment-method" value="cod">
+                                <div class="payment-info">
+                                    <i class="fas fa-truck-loading"></i>
+                                    <div>
+                                        <strong>Cash on Delivery (COD)</strong>
+                                        <p>Pay when you receive the product</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Online Payment Details (Conditional) -->
+                        <div id="online-payment-details" class="payment-details-box">
+                            <div class="payment-methods-sub">
+                                <button class="pay-sub-btn active" data-type="upi"><i class="fas fa-mobile-alt"></i> UPI</button>
+                                <button class="pay-sub-btn" data-type="card"><i class="fas fa-credit-card"></i> Card</button>
+                            </div>
+
+                            <div id="upi-input-grp" class="form-group sub-payment-grp">
+                                <label>Enter UPI ID</label>
+                                <input type="text" id="upi-id" placeholder="example@upi" style="background: rgba(0,0,0,0.2);">
+                                <p class="payment-note" style="margin-top: 5px;">A request will be sent to your UPI app.</p>
+                            </div>
+
+                            <div id="card-input-grp" class="form-group sub-payment-grp" style="display: none;">
+                                <div class="form-group">
+                                    <label>Card Number</label>
+                                    <input type="text" id="card-num" placeholder="XXXX XXXX XXXX XXXX" style="background: rgba(0,0,0,0.2);">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Expiry (MM/YY)</label>
+                                        <input type="text" id="card-exp" placeholder="MM/YY" style="background: rgba(0,0,0,0.2);">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="password" id="card-cvv" placeholder="***" style="background: rgba(0,0,0,0.2);">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="secured-by">
+                                <span>Secured by</span>
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo.png" alt="UPI" style="height: 12px;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Razorpay_logo.svg/1200px-Razorpay_logo.svg.png" alt="Razorpay" style="height: 12px;">
+                            </div>
+                        </div>
+
+                        <button id="final-confirm-btn" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">
+                            Confirm & Place Order <i class="fas fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Order Summary (Sticky) -->
+            <div class="checkout-sidebar">
+                <div class="checkout-box summary-box">
+                    <h2>Order Summary</h2>
+                    <div id="summary-items" class="summary-items">
+                        <!-- Items -->
+                    </div>
+                    <div class="bill-summary">
+                        <div class="bill-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="bill-row">
+                            <span>Delivery Charges</span>
+                            <span class="free">FREE</span>
+                        </div>
+                        <div class="bill-total">
+                            <span>Total Amount</span>
+                            <span id="total-amount">₹0</span>
+                        </div>
+                    </div>
+                    <div class="guarantee-box">
+                        <i class="fas fa-shield-halved"></i>
+                        <p>100% Genuine Products & Secure Checkout</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message -->
+        <div id="success-message" class="order-complete-msg">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h1 class="text-glow">Order Confirmed!</h1>
+            <p>Thank you for your purchase. We've sent a confirmation to your WhatsApp number.</p>
+            <div class="order-id">Order ID: #DW-${Math.floor(Math.random() * 90000) + 10000}</div>
+            <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Continue Shopping</a>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script>
+        const cart = JSON.parse(localStorage.getItem('jeevix_cart')) || [];
+        const steps = document.querySelectorAll('.checkout-step');
+        const indicators = document.querySelectorAll('.progress-step');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const summaryItems = document.getElementById('summary-items');
+        const subtotalEl = document.getElementById('subtotal');
+        const totalAmountEl = document.getElementById('total-amount');
+
+        let currentStep = 1;
+
+        function updateCartUI() {
+            if (cart.length === 0) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            let total = 0;
+            cartItemsList.innerHTML = '';
+            summaryItems.innerHTML = '';
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+
+                // Cart Review List
+                cartItemsList.innerHTML += `
+                    <div class="cart-review-item">
+                        <div class="item-info">
+                            <strong>${item.name}</strong>
+                            <p>Qty: ${item.qty}</p>
+                        </div>
+                        <div class="item-price">₹${itemTotal.toLocaleString()}</div>
+                    </div>
+                `;
+
+                // Sidebar Summary
+                summaryItems.innerHTML += `
+                    <div class="summary-row">
+                        <span>${item.name} x ${item.qty}</span>
+                        <span>₹${itemTotal.toLocaleString()}</span>
+                    </div>
+                `;
+            });
+
+            subtotalEl.innerText = `₹${total.toLocaleString()}`;
+            totalAmountEl.innerText = `₹${total.toLocaleString()}`;
+        }
+
+        function goToStep(stepNumber) {
+            // Validate step if going forward
+            if (stepNumber > currentStep) {
+                if (currentStep === 2) {
+                    const form = document.getElementById('address-form');
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+                }
+            }
+
+            // Update UI
+            steps.forEach(s => s.classList.remove('active'));
+            indicators.forEach((ind, idx) => {
+                if (idx + 1 < stepNumber) ind.classList.add('completed');
+                else ind.classList.remove('completed');
+                
+                if (idx + 1 === stepNumber) ind.classList.add('active');
+                else ind.classList.remove('active');
+            });
+
+            const nextStepEl = document.getElementById(['step-cart', 'step-address', 'step-payment'][stepNumber - 1]);
+            nextStepEl.classList.add('active');
+
+            // Scroll to top of checkout
+            window.scrollTo({ top: 100, behavior: 'smooth' });
+            
+            currentStep = stepNumber;
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.next-step').forEach(btn => {
+            btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.next)));
+        });
+
+        document.querySelectorAll('.prev-step').forEach(btn => {
+            btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.prev)));
+        });
+
+        document.getElementById('address-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            goToStep(3);
+        });
+
+        // Payment Method Toggle (Main)
+        const paymentCards = document.querySelectorAll('.payment-card');
+        paymentCards.forEach(card => {
+            card.addEventListener('click', () => {
+                paymentCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                card.querySelector('input').checked = true;
+                
+                const onlineDetails = document.getElementById('online-payment-details');
+                if (card.querySelector('input').value === 'online') {
+                    onlineDetails.style.display = 'block';
+                } else {
+                    onlineDetails.style.display = 'none';
+                }
+            });
+        });
+
+        // Online Sub-Payment Toggle (UPI vs Card)
+        const subPayBtns = document.querySelectorAll('.pay-sub-btn');
+        subPayBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                subPayBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const type = btn.dataset.type;
+                if (type === 'upi') {
+                    document.getElementById('upi-input-grp').style.display = 'block';
+                    document.getElementById('card-input-grp').style.display = 'none';
+                } else {
+                    document.getElementById('upi-input-grp').style.display = 'none';
+                    document.getElementById('card-input-grp').style.display = 'block';
+                }
+            });
+        });
+
+        // Final Confirm
+        document.getElementById('final-confirm-btn').addEventListener('click', function() {
+            const currentPayment = document.querySelector('input[name="payment-method"]:checked').value;
+            
+            // Basic Validation for online payment details if selected
+            if (currentPayment === 'online') {
+                const activeSubBtn = document.querySelector('.pay-sub-btn.active').dataset.type;
+                if (activeSubBtn === 'upi') {
+                    if (!document.getElementById('upi-id').value) {
+                        alert('Please enter your UPI ID');
+                        return;
+                    }
+                } else {
+                    if (!document.getElementById('card-num').value) {
+                        alert('Please enter card details');
+                        return;
+                    }
+                }
+            }
+
+            this.classList.add('loading');
+            this.innerText = 'Processing...';
+            
+            // Collect info
+            const orderData = {
+                items: cart,
+                total: totalAmountEl.innerText,
+                customer: {
+                    name: document.getElementById('cust-name').value,
+                    phone: document.getElementById('cust-phone').value,
+                    address: document.getElementById('cust-address').value,
+                    city: document.getElementById('cust-city').value,
+                    pincode: document.getElementById('cust-pincode').value
+                },
+                payment: currentPayment
+            };
+
+            console.log('Placing Order:', orderData);
+
+            // Simulate API Call with "Processing" state
+            setTimeout(() => {
+                localStorage.removeItem('jeevix_cart');
+                
+                // Animate Out
+                gsap.to(['.checkout-progress', '.checkout-grid'], {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.5,
+                    stagger: 0.1,
+                    onComplete: () => {
+                        document.querySelector('.checkout-progress').style.display = 'none';
+                        document.querySelector('.checkout-grid').style.display = 'none';
+                        document.getElementById('success-message').style.display = 'block';
+                        
+                        // Boom effect / Success Animation
+                        gsap.from('#success-message', {
+                            opacity: 0,
+                            scale: 0.5,
+                            duration: 0.8,
+                            ease: "elastic.out(1, 0.75)"
+                        });
+
+                        gsap.from('.success-icon', {
+                            scale: 0,
+                            rotate: 180,
+                            duration: 1,
+                            delay: 0.2,
+                            ease: "back.out(2)"
+                        });
+                    }
+                });
+            }, 2500);
+        });
+
+        updateCartUI();
+    </script>
+
+
+</body>
+
+</html>

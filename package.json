@@ -1,0 +1,12 @@
+{
+  "name": "dw-website",
+  "version": "1.0.0",
+  "description": "Dynamic Health & Wellness Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx vite ./"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

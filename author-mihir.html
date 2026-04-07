@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Mihir Gadani | JEEVIX Author</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .author-hero {
+            padding: 160px 0 80px;
+        }
+
+        .author-profile {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 4rem;
+        }
+
+        .profile-sticky {
+            position: sticky;
+            top: 100px;
+        }
+
+        .profile-img-container {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .profile-img-container:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        .author-info h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-white);
+        }
+
+        .author-bio {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .expertise-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .tag {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin: 4rem 0 2rem;
+            color: var(--text-white);
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .content-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-green);
+        }
+
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .content-list li i {
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            color: var(--accent-blue);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 992px) {
+            .author-profile {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sticky {
+                position: static;
+            }
+        }
+
+        .expert-switch {
+            margin-top: 6rem;
+            padding: 4rem;
+            background: rgba(10, 10, 10, 0.5);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .switch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .expert-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .expert-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-blue);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .expert-nav-btn img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .expert-nav-btn:hover img {
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .expert-nav-btn span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .expert-nav-btn small {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+    </style>
+</head>
+
+<body class="home-theme">
+    <div class='bg-story-text'>THE FOUNDER</div>
+    <div id="canvas-container"></div>
+
+    <header class="sticky-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">JEEVIX<span>.</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category-man.html">JEEVIX MAN</a></li>
+                        <li><a href="category-slim.html">JEEVIX SLIM</a></li>
+                        <li><a href="category-glow.html">JEEVIX GLOW</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="author.html" class="active">Author</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="author-hero">
+            <div class="author-profile">
+                <div class="profile-sticky">
+                    <div class="profile-img-container">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070&auto=format&fit=crop"
+                            alt="Dr. Mihir Gadani" class="profile-img">
+                    </div>
+                    <div class="expertise-tags">
+                        <span class="tag">Plant-Based Nutrition</span>
+                        <span class="tag">Bioinformatics</span>
+                        <span class="tag">Startup Strategy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">Clean Label</span>
+                        <span class="stat-label">Certified Purity</span>
+                    </div>
+                </div>
+
+                <div class="author-info">
+                    <h1 class="fade-in">Meet the <span class="text-glow green">Visionary</span></h1>
+                    <h2>Dr. Mihir Gadani</h2>
+                    <p class="author-bio">
+                        Mihir Gadani is an Indian business leader, startup founder, and co-entrepreneur in the health,
+                        fitness, and nutrition sector. He is widely recognized for co-founding two notable ventures:
+                        <strong>OZiva</strong> and <strong>FitCircle</strong>.
+                        <br><br>
+                        Based in Mumbai, India, he has played a key role in building community-driven health businesses
+                        that combine scientific rigor with holistic wellness concepts.
+                    </p>
+
+                    <div class="section-title"><i class="fas fa-graduation-cap"></i> Education & Background</div>
+                    <div class="content-card">
+                        <ul class="content-list">
+                            <li><i class="fas fa-microscope"></i> <strong>B.Sc. in Biotechnology</strong> — University
+                                of Mumbai</li>
+                            <li><i class="fas fa-laptop-code"></i> <strong>M.Tech in Bioinformatics</strong> — Dr. D. Y.
+                                Patil Vidyapeeth</li>
+                            <li><i class="fas fa-briefcase"></i> <strong>MBA</strong> — Welingkar Institute of
+                                Management</li>
+                        </ul>
+                        <p class="author-bio" style="font-size: 1rem; margin-top: 1.5rem;">
+                            He combines a scientific academic foundation with interests in fitness and wellness
+                            strategy, which shaped his business focus.
+                        </p>
+                    </div>
+
+                    <div class="section-title"><i class="fas fa-rocket"></i> Entrepreneurial Journey</div>
+
+                    <div class="content-card">
+                        <h3><i class="fas fa-leaf"></i> OZiva (2016)</h3>
+                        <p class="author-bio" style="font-size: 1rem;">
+                            Co-founded in July 2016 with Aarti Gill, OZiva grew from a realization that many nutrition
+                            products in India contained artificial additives.
+                        </p>
+                        <ul class="content-list">
+                            <li><i class="fas fa-check"></i> Focuses on plant-based nutrition and clean label active
+                                nutrition products.</li>
+                            <li><i class="fas fa-check"></i> Combines modern micronutrient science with holistic
+                                concepts like Ayurveda.</li>
+                            <li><i class="fas fa-check"></i> Achieved Clean Label Project certification, verifying
+                                product purity.</li>
+                            <li><i class="fas fa-check"></i> Successfully raised Series A ($5M) and Series B ($12M)
+                                venture funding.</li>
+                        </ul>
+                    </div>
+
+                    <div class="content-card">
+                        <h3><i class="fas fa-comments"></i> FitCircle (2013)</h3>
+                        <p class="author-bio" style="font-size: 1rem;">
+                            A chat-based fitness and health coaching platform using technology and expert
+                            nutrition/fitness guidance.
+                        </p>
+                        <ul class="content-list">
+                            <li><i class="fas fa-check"></i> Mission: To make fitness advice accessible, personalized,
+                                and engaging.</li>
+                            <li><i class="fas fa-check"></i> Combined AI/automated chat guidance with expert coaches for
+                                preventive health.</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-title"><i class="fas fa-brain"></i> Philosophy & Vision</div>
+                    <div class="content-card">
+                        <ul class="content-list">
+                            <li><i class="fas fa-seedling"></i> A blend of scientific rigor and holistic health
+                                philosophies.</li>
+                            <li><i class="fas fa-mobile-alt"></i> Leveraging technology for personalized wellness
+                                guidance.</li>
+                            <li><i class="fas fa-chart-line"></i> Building brands that educate customers rather than
+                                just sell products.</li>
+                        </ul>
+                        <p class="author-bio" style="font-style: italic; color: var(--text-white); margin-top: 2rem;">
+                            "Our mission is to help people lead healthier, more fulfilling lives through clean,
+                            plant-based nutrition and active living."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="expert-switch">
+                <h3 style="font-size: 2.2rem; color: var(--text-white); margin-bottom: 0.5rem;">The JEEVIX Scientific
+                    Council</h3>
+                <p style="color: var(--text-gray); font-size: 1.1rem;">Collaborating with world-class medical and
+                    nutritional experts.</p>
+                <div class="switch-grid">
+                    <a href="author-anjali.html" class="expert-nav-btn">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=2070&auto=format&fit=crop"
+                            alt="Dr. Anjali Verma">
+                        <span>Dr. Anjali Verma</span>
+                        <small style="color: var(--accent-pink);">General Physician</small>
+                    </a>
+                    <a href="author-pooja.html" class="expert-nav-btn">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1974&auto=format&fit=crop"
+                            alt="Dr. Pooja Sharma">
+                        <span>Dr. Pooja Sharma</span>
+                        <small style="color: var(--accent-orange);">Nutrition Expert</small>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="text-align: center; padding: 4rem 0;">
+                <p>&copy; 2026 JEEVIX. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

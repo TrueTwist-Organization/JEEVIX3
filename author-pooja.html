@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Pooja Sharma | JEEVIX Nutrition Expert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .author-hero {
+            padding: 160px 0 80px;
+        }
+
+        .author-profile {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 4rem;
+        }
+
+        .profile-sticky {
+            position: sticky;
+            top: 100px;
+        }
+
+        .profile-img-container {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .profile-img-container:hover .profile-img {
+            transform: scale(1.05);
+        }
+
+        .author-info h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-white);
+        }
+
+        .author-bio {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .expertise-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .tag {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-orange);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin: 4rem 0 2rem;
+            color: var(--text-white);
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .content-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-orange);
+        }
+
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .content-list li i {
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            color: var(--accent-orange);
+        }
+
+        .expert-switch {
+            margin-top: 6rem;
+            padding: 4rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 40px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .switch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .expert-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .expert-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .expert-nav-btn img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--glass-border);
+        }
+
+        @media (max-width: 992px) {
+            .author-profile {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sticky {
+                position: static;
+            }
+
+            .switch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="slim-theme">
+    <div class='bg-story-text'>THE NUTRITIONIST</div>
+    <div id="canvas-container"></div>
+
+    <header class="sticky-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">JEEVIX<span>.</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category-man.html">JEEVIX MAN</a></li>
+                        <li><a href="category-slim.html">JEEVIX SLIM</a></li>
+                        <li><a href="category-glow.html">JEEVIX GLOW</a></li>
+                    </ul>
+                </li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="author.html" class="active">Author</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="author-hero">
+            <div class="author-profile">
+                <div class="profile-sticky">
+                    <div class="profile-img-container">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1974&auto=format&fit=crop"
+                            alt="Dr. Pooja Sharma" class="profile-img">
+                    </div>
+                    <div class="expertise-tags">
+                        <span class="tag">Food & Nutrition</span>
+                        <span class="tag">Genomic Wellness</span>
+                        <span class="tag">Metabolic Health</span>
+                    </div>
+                    <div class="content-card" style="padding: 2rem; text-align: center;">
+                        <h4 style="color: var(--text-white); margin-bottom: 0.5rem;">Expertise</h4>
+                        <span style="color: var(--text-gray); font-size: 0.8rem; text-transform: uppercase;">Weight
+                            Management</span>
+                    </div>
+                </div>
+
+                <div class="author-info">
+                    <h1 class="fade-in">Nutritional <span class="text-glow orange">Excellence</span></h1>
+                    <h2>Dr. Pooja Sharma</h2>
+                    <p class="author-bio">
+                        Dr. Pooja Sharma is a highly respected Dietitian and Nutrition Expert based in Mumbai. With a
+                        Ph.D. in Food and Nutrition, she champions the philosophy of **"Food as Medicine"**, focusing on
+                        sustainable lifestyle changes rather than quick fixes.
+                        <br><br>
+                        As a Certified Genomic Wellness Consultant, she leverages genetic insights to create truly
+                        personalized plans tailored to your unique biology.
+                    </p>
+
+                    <div class="section-title"><i class="fas fa-graduation-cap"></i> Academic Excellence</div>
+                    <div class="content-card">
+                        <ul class="content-list">
+                            <li><i class="fas fa-award"></i> <strong>Ph.D. in Food and Nutrition</strong> — Advanced
+                                Academic Foundation</li>
+                            <li><i class="fas fa-book-open"></i> <strong>M.H.Sc. in Food and Nutrition</strong> — Master
+                                of Health Science</li>
+                            <li><i class="fas fa-dna"></i> <strong>Certified Genomic Wellness Consultant</strong> —
+                                DNA-based Personalization</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-title"><i class="fas fa-dna"></i> Areas of Expertise</div>
+                    <div class="content-card">
+                        <ul class="content-list">
+                            <li><i class="fas fa-check"></i> <strong>Genomic Wellness</strong> — Diet based on genetic
+                                metabolism.</li>
+                            <li><i class="fas fa-check"></i> <strong>Weight Management</strong> — Sustainable and
+                                long-term results.</li>
+                            <li><i class="fas fa-check"></i> <strong>Metabolic Improvement</strong> — Energy balance and
+                                stress resilience.</li>
+                            <li><i class="fas fa-check"></i> <strong>Corporate Wellness</strong> — Workshops and
+                                coaching for communities.</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-title"><i class="fas fa-brain"></i> Philosophy & Vision</div>
+                    <div class="content-card">
+                        <p class="author-bio" style="font-style: italic; color: var(--text-white);">
+                            "My approach goes beyond generic diets. By understanding your genetic response to nutrients,
+                            stress, and sleep, we can finally stop the guessing game and start feeding your potential."
+                        </p>
+                    </div>
+
+                    <div class="section-title"><i class="fas fa-address-card"></i> Clinic & Contact</div>
+                    <div class="content-card">
+                        <ul class="content-list">
+                            <li><i class="fas fa-map-marker-alt"></i> Dr. Pooja Sharma’s Nutrivibe, Powai, Mumbai</li>
+                            <li><i class="fas fa-phone"></i> +91 88982 87777</li>
+                            <li><i class="fas fa-envelope"></i> pooja@drpoojasharma.com</li>
+                            <li><i class="fas fa-globe"></i> www.drpoojasharma.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="expert-switch">
+                <h3>The JEEVIX Scientific Council</h3>
+                <p style="color: var(--text-gray); margin-top: 1rem;">Our team combines business innovation, medical
+                    precision, and nutritional science.</p>
+                <div class="switch-grid">
+                    <a href="author-mihir.html" class="expert-nav-btn">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2070&auto=format&fit=crop"
+                            alt="Mihir Gadani">
+                        <span>Mihir Gadani</span>
+                        <small style="color: var(--accent-green);">Startup Founder</small>
+                    </a>
+                    <a href="author-anjali.html" class="expert-nav-btn">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71f1536783?q=80&w=2070&auto=format&fit=crop"
+                            alt="Dr. Anjali Verma">
+                        <span>Dr. Anjali Verma</span>
+                        <small style="color: var(--accent-pink);">General Physician</small>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="text-align: center; padding-top: 4rem;">
+                <p>&copy; 2026 JEEVIX. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

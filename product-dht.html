@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHT Blocker | JEEVIX MAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="man-theme">
+    <div id="canvas-container"></div>
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="assets/videos/nature-bg.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class='bg-story-text'>DHT BLOCKER</div>
+
+    <header class="sticky-header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="index.html">JEEVIX<span>.</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Categories <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="category-man.html">JEEVIX MAN</a></li>
+                        <li><a href="category-slim.html">JEEVIX SLIM</a></li>
+                        <li><a href="category-glow.html">JEEVIX GLOW</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="product-detail">
+            <div class="container">
+                <div class="product-detail-grid">
+                    <div class="product-gallery">
+
+                        <img src="images/man/dht.jpeg" alt="DHT Blocker" class="product-gallery-img">
+                    </div>
+                    <div class="product-content">
+                        <nav class="breadcrumb">
+                            <a href="index.html">Home</a> / <a href="category-man.html">JEEVIX MAN</a> / DHT Blocker
+                        </nav>
+                        <h1 class="text-glow green">DHT Blocker</h1>
+                        <p class="tagline">Hair Health & Hormonal Balance.</p>
+
+                        <div class="rating-large">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <span>4.8 (1,100 Reviews)</span>
+                        </div>
+
+                        <div class="price-section">
+                            <span class="current-price">₹3,299.00</span>
+                            <span class="subscription-price">Or ₹2,699.00 with Monthly Subscription</span>
+                        </div>
+
+                        <p class="product-description">
+                            Protect your hair and maintain hormonal balance with JEEVIX MAN DHT Blocker. Formulated with
+                            saw palmetto and pumpkin seed extract to naturally inhibit DHT, the main hormone responsible
+                            for male pattern baldness.
+                        </p>
+
+                        <div class="purchase-options">
+                            <div class="qty-selector">
+                                <button onclick="changeQty(-1)">-</button>
+                                <input type="number" value="1" id="qty" min="1">
+                                <button onclick="changeQty(1)">+</button>
+                            </div>
+                            <button onclick="addToCart()" class="btn btn-primary">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-story-section">
+                    <div class="story-grid">
+                        <div class="story-content">
+                            <h2 class="text-glow green">DHT Blocker</h2>
+                            <p>For many men, the first sign of thinning hair is more than just a change in
+                                appearance—it's a blow to self-confidence. You look in the mirror and see a version of
+                                yourself that feels out of your control. But hair loss doesn't have to be your
+                                inevitable future.</p>
+                            <p>JEEVIX MAN DHT Blocker was designed to be your frontline defense. We understand that true
+                                hair health starts from within, by addressing the hormonal imbalances that cause
+                                follicles to shrink. Our unique blend of Saw Palmetto and Pumpkin Seed works naturally
+                                to block DHT, the primary culprit behind male pattern baldness.</p>
+                            <p>This isn't just about keeping your hair; it's about keeping your confidence. By
+                                nourishing your scalp and protecting your follicles, JEEVIX MAN gives you the power to
+                                fight back and maintain your signature look. Because your hair is part of your
+                                identity—defend it with the best science has to offer.</p>
+                        </div>
+                        <div class="story-image">
+                            <img src="images/man/dht.jpeg" alt="DHT Blocker Story">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-info-tabs glassmorphism">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" onclick="openTab(event, 'benefits')">Benefits</button>
+                        <button class="tab-btn" onclick="openTab(event, 'ingredients')">Ingredients</button>
+                        <button class="tab-btn" onclick="openTab(event, 'usage')">How to Use</button>
+                    </div>
+                    <div id="benefits" class="tab-content active">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Inhibits DHT Production</li>
+                            <li><i class="fas fa-check"></i> Promotes Scalp Health & Hair Density</li>
+                            <li><i class="fas fa-check"></i> Supports Prostate Health</li>
+                            <li><i class="fas fa-check"></i> Balances Male Hormones</li>
+                        </ul>
+                    </div>
+                    <div id="ingredients" class="tab-content">
+                        <p>Saw Palmetto Extract, Pumpkin Seed Extract, Pygeum Bark, Biotin, Zinc.</p>
+                    </div>
+                    <div id="usage" class="tab-content">
+                        <p>Take 2 capsules daily with water. Best taken with your largest meal of the day.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-8">
+        <div class="container text-center">
+            <p>&copy; 2026 JEEVIX. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            updateTheme('man');
+
+        });
+
+        function initProduct3D() {
+            const container = document.getElementById('product-3d-model');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 2.5;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            const group = new THREE.Group();
+            const bodyGeom = new THREE.CylinderGeometry(0.7, 0.7, 2, 64);
+            const bodyMat = new THREE.MeshPhongMaterial({ color: 0x0a0a0a, shininess: 100 });
+            const body = new THREE.Mesh(bodyGeom, bodyMat);
+            group.add(body);
+
+            const labelGeom = new THREE.CylinderGeometry(0.71, 0.71, 1.2, 64);
+            const labelMat = new THREE.MeshPhongMaterial({ color: 0x111111, emissive: 0x39ff14, emissiveIntensity: 0.1 });
+            const label = new THREE.Mesh(labelGeom, labelMat);
+            group.add(label);
+
+            const capGeom = new THREE.CylinderGeometry(0.72, 0.72, 0.25, 64);
+            const capMat = new THREE.MeshPhongMaterial({ color: 0x222222 });
+            const cap = new THREE.Mesh(capGeom, capMat);
+            cap.position.y = 1.1;
+            group.add(cap);
+
+            scene.add(group);
+
+            const light = new THREE.PointLight(0x39ff14, 2);
+            light.position.set(2, 3, 4);
+            scene.add(light);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+            function animate() {
+                requestAnimationFrame(animate);
+                group.rotation.y += 0.01;
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.className += " active";
+        }
+
+        function changeQty(val) {
+            const qtyInput = document.getElementById('qty');
+            let current = parseInt(qtyInput.value);
+            if (current + val >= 1) {
+                qtyInput.value = current + val;
+            }
+        }
+    </script>
+</body>
+
+</html>
